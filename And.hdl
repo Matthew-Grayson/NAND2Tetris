@@ -7,6 +7,6 @@ CHIP And {
     OUT out;
     
     PARTS:
-    Nand(a=a , b=b , out=notaAndb );
-    Nand(a=notaAndb , b=notaAndb , out=out );
+    Nand(a=a , b=b , out=notAB );
+    Not(in=notAB , out=out );
 }
