@@ -1,0 +1,14 @@
+/**
+ * Half Adder:
+ */
+CHIP Xor {
+    IN a, b;
+    OUT h, l;
+
+    PARTS:
+    Nand(a=a , b=b , out=notAB );
+    Nand(a=a , b=notAB , out=notAandNotAB );
+    Nand(a=notAB , b=b , out=notBandNotAB );
+    Nand(a=notAandNotAB , b=notBandNotAB , out=l );
+    Not(in=notAB , out=h );
+}
